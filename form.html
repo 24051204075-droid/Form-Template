@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Page</title>
+          <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+                    display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+                margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+        }
+
+       
+        .container {
+            width: 90%;
+              max-width: 500px;
+            background-color: #fff;
+            padding: 20px;
+              border-radius: 10px;
+                     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+
+
+
+
+
+      
+        h1 {
+            background-color: rgb(0, 107, 143);
+                color: aliceblue;
+            font-weight: bolder;
+            padding: 10px;
+              border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+       
+        label {
+            display: block;
+            text-align: center;
+            font-size: 1rem;
+                  color: white;
+            background-color: rgb(0, 147, 192);
+            border-radius: 5px;
+              padding: 5px;
+            margin-bottom: 5px;
+              margin-right: 80%;
+            
+        }
+
+        input {
+            width: 100%;
+              padding: 10px;
+                  margin-bottom: 15px;
+            border-radius: 5px;
+               border: 1px solid #ddd;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        input[type="file"] {
+                         padding: 3px;
+        }
+
+               input:hover {
+            background-color: rgb(213, 235, 255);
+        }
+
+    
+        #message {
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+
+      
+                  button {
+            background-color: rgb(0, 107, 126);
+            color: aliceblue;
+            border: none;
+                  border-radius: 5px;
+            padding: 10px 20px;
+                   font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: rgb(0, 85, 100);
+        }
+
+    
+           @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 15px;
+            }
+        }
+    </style>
+    <script> 
+        function saveform() {
+            const fullname = document.getElementById('fullname').value;
+            const username = document.getElementById('username').value;
+            const gender = document.getElementById('GEN').value;
+            const country = document.getElementById('country').value;
+            const age = document.getElementById('AGE').value;
+             const photoInput = document.getElementById('photo');
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+            const quotes = document.getElementById('quotes').value;
+
+            if (photoInput.files.length === 0) {
+                message.style.color = 'red';
+                message.textContent = "Silakan unggah foto terlebih dahulu.";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function () {
+                const photoData = reader.result;
+
+                localStorage.setItem('fullname', fullname);
+                localStorage.setItem('username', username);
+                localStorage.setItem('gender', gender);
+                localStorage.setItem('country', country);
+                localStorage.setItem('age', age);
+                localStorage.setItem('photo', photoData);
+                localStorage.setItem('password', password);
+                localStorage.setItem('quotes', quotes);
+
+                message.style.color = 'green';
+                message.textContent = "Data berhasil disimpan! Silakan lanjut ke halaman login.";
+
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 2000);
+            };
+            reader.readAsDataURL(photoInput.files[0]);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>WELCOME TO FORM PAGE</h1>
+        <form id="form">
+            <label for="fullname">FULL NAME</label>
+            <input type="text" id="fullname" placeholder="Masukkan fullname...">
+
+            <label for="username">USERNAME</label>
+            <input type="text" id="username" placeholder="Masukkan username...">
+
+            <label for="GEN">GENDER</label>
+            <input type="text" id="GEN" placeholder="Masukkan gender...">
+
+            <label for="country">COUNTRY</label>
+            <input type="text" id="country" placeholder="Masukkan negara...">
+
+            <label for="AGE">AGE</label>
+            <input type="text" id="AGE" placeholder="Masukkan umur...">
+
+            <label>PHOTO</label>
+            <input type="file" id="photo" accept="image/*">
+
+            
+            <label for="AGE">QUOTES</label>
+            <input type="text" id="quotes" placeholder="kata kata bijak singkat...">
+
+            <label for="password">MAKE PASSWORD</label>
+            <input type="password" id="password" placeholder="Buat password...">
+
+            <button type="button" onclick="saveform()">SUBMIT</button>
+        </form>
+        <p id="message"></p>
+    </div>
+</body>
+</html>
